@@ -2,11 +2,11 @@
 
 void Poly::calcHermite(int n, arma::vec vals)
 {
-    resHermite = {};
-
     arma::vec h0(vals.n_elem);
     h0.ones();
     arma::vec h1 = 2*vals;
+
+    resHermite = {h0, h1};
 
     for (int i = 2 ; i < n ; i++) {
         arma::vec hi = 2 * vals % resHermite[i-1] - 2 * (i - 1) * resHermite[i-2];
