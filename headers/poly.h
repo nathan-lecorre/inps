@@ -1,5 +1,5 @@
-#ifndef SOLVER_H
-#define SOLVER_H
+#ifndef POLY_H
+#define POLY_H
 
 #include <armadillo>
 
