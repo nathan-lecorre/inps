@@ -10,6 +10,25 @@ class Basis
 public:
 
     /**
+     * @brief Constructeur de la classe Basis
+     * @param br Paramètre de base r
+     * @param bz Paramètre de base z
+     * @param N Paramètre de troncature N
+     * @param Q Paramètre de troncature Q
+     */
+    Basis(double br, double bz, int N, double Q);
+
+    // Valeur max pour le nombre quantique m
+    int mMax;
+
+    // Vecteur qui contient la valeur max de n pour un m fixé
+    arma::ivec nMax;
+
+    //  Matrice qui contient la valeur max de n_z pour (n,m) fixé
+    arma::imat n_zMax;
+
+
+    /**
      *
      * @param r Vecteur des points r_perp où évaluer R
      * @param m Nombre quantique m
