@@ -1,10 +1,10 @@
 #include <cxxtest/TestSuite.h>
 #include "poly.h"
 
-class TestMyClass : public CxxTest::TestSuite
+class TestPoly : public CxxTest::TestSuite
 {
   public:
-  void testMyFunc(void)
+  void testPoly(void)
   {
     Poly poly;
     
