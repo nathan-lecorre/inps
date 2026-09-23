@@ -1,30 +1,6 @@
 #include "../headers/basis.h"
 #include <cmath>
 
-arma::vec Basis::rPart(arma::vec &r, int m, int n)
-{
-
-}
-
-int Basis::factorielle(int n)
-{
-    int resultat = 1;
-    for(int i=1; i<=n; i++)
-    {
-        resultat = resultat * i;
-    }
-    return resultat;
-}
-
-double Basis::pi()
-{
-    return std::acos(-1.0);
-}
-
-arma::vec orthogonal(arma::vec v)
-{
-    
-}
 
 Basis::Basis(double br, double bz, int N, double Q){
     double nu_const = (N+2) * std::pow(Q, 2.0 /3.0) + 0.5;
@@ -50,4 +26,28 @@ Basis::Basis(double br, double bz, int N, double Q){
             n_zMax(j, k) = std::floor(nu_val);
         }
     }
+    
+arma::vec Basis::rPart(arma::vec &r, int m, int n)
+{
+
+}
+
+int Basis::factorielle(int n)
+{
+    int resultat = 1;
+    for(int i=1; i<=n; i++)
+    {
+        resultat = resultat * i;
+    }
+    return resultat;
+}
+
+double Basis::pi()
+{
+    return std::acos(-1.0);
+}
+
+arma::vec orthogonal(arma::vec v)
+{
+    
 }
