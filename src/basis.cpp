@@ -10,18 +10,16 @@ Basis::Basis(double _br, double _bz, int N, double Q) : br(_br), bz(_bz){
     // std::floor est la fonction partie entière (on attend un entier, donc on l'utilise ici)
     mMax = std::floor((nu_const - 1) / Q); // v(i) >= 1 équivaut à i <= (nu_i -1)/Q
     nMax.set_size(mMax); // nMax est un vecteur de taille mMax
-    int max_columns = 0;
 
     // On remplit nMax 
     for (int i = 0; i < mMax; ++i) {
         nMax(i) = (mMax - i - 1) / 2 + 1;
         
-        if (nMax(i) > max_columns) {
-            max_columns = nMax(i);
-        }
     }
 
+    int max_columns = nMax(0); // Le maximum est systématiquement le premier élément (car nMax décroit avec m)
     // On remplit n_zMax
+
     n_zMax.zeros(mMax, max_columns);
     for (int j = 0; j < mMax; ++j) {
         for (int k = 0; k < nMax(j); ++k) {
