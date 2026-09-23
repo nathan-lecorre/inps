@@ -1,6 +1,9 @@
 #include <cxxtest/TestSuite.h>
 #include "poly.h"
 
+/**
+  * @brief Test unitaire pour la classe Poly
+*/
 class TestPoly : public CxxTest::TestSuite
 {
   public:

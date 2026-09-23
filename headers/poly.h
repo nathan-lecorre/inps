@@ -14,10 +14,7 @@ class Poly
     public:
         /**
         *  \brief     Calcule les polynômes d'Hermite calculés en un certain nombre de valeurs.
-        *  \details   Les polynômes d'Hermite sont calculés avec la formule suivante : \n
-                        H_0(x) = 1 \n
-                        H_1(x) = 2*x \n
-                        H_n(x) = 2*x*H_{n-1}(x) - 2*(n-1)*H_{n-2}(x) pour n > 1
+        *  \details   Détails sur les polynômes d'Hermite : https://en.wikipedia.org/wiki/Hermite_polynomials#Definition
         *  \param n   Indique le nombre de polynômes à calculer (de 0 à n-1).
         *  \param vals Indique les valeurs auxquelles les polynômes doivent être calculés.
         *  \warning   La fonction calculera toujours H_0 et H_1, même si n est inférieur à 1.
@@ -26,10 +23,7 @@ class Poly
 
         /**
         *  \brief     Calcule les polynômes de Laguerre généralisés calculés en un certain nombre de valeurs.
-        *  \details   Les polynômes de Laguerre sont calculés avec la formule suivante : \n
-                        L_m0(x) = 1 \n
-                        L_m1(x) = 1 + m - x \n
-                        L_mn(x) = (2 + (m - 1 - x)/n)*L_m{n-1}(x) - (1 + (m - 1)/n)*L_m{n-2}(x) pour n > 1
+        *  \details   Détails sur les polynômes de Laguerre généralisés : https://en.wikipedia.org/wiki/Laguerre_polynomials#Generalized_Laguerre_polynomials
         *  \param m   Indique l'intervalle de l'indice m pour lequelle on va calculer les polynômes (de 0 à m-1).
         *  \param n   Indique l'intervalle de l'indice n pour lequelle on va calculer les polynômes (de 0 à n-1).
         *  \param vals Indique les valeurs auxquelles les polynômes doivent être calculés.
