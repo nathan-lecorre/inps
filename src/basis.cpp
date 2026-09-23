@@ -2,7 +2,10 @@
 #include <cmath>
 
 
-Basis::Basis(double br, double bz, int N, double Q){
+Basis::Basis(double _br, double _bz, int N, double Q) : br(_br), bz(_bz){
+
+    
+
     double nu_const = (N+2) * std::pow(Q, 2.0 /3.0) + 0.5;
     // std::floor est la fonction partie entière (on attend un entier, donc on l'utilise ici)
     mMax = std::floor((nu_const - 1) / Q); // v(i) >= 1 équivaut à i <= (nu_i -1)/Q

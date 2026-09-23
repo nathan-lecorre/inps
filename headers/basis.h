@@ -7,7 +7,13 @@
 
 class Basis
 {
+
+private:
+    double br;
+    double bz;
+    
 public:
+
 
     /**
      * @brief Constructeur de la classe Basis
@@ -16,7 +22,7 @@ public:
      * @param N Paramètre de troncature N
      * @param Q Paramètre de troncature Q
      */
-    Basis(double br, double bz, int N, double Q);
+    Basis(double _br, double _bz, int N, double Q);
 
     // Valeur max pour le nombre quantique m
     int mMax;
