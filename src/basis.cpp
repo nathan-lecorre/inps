@@ -26,7 +26,8 @@ Basis::Basis(double br, double bz, int N, double Q){
             n_zMax(j, k) = std::floor(nu_val);
         }
     }
-    
+}
+
 arma::vec Basis::rPart(arma::vec &r, int m, int n)
 {
 

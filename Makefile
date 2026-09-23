@@ -7,7 +7,7 @@ SRC = src
 OBJ = obj
 BIN = bin
 
-OBJS = $(OBJ)/main.o $(OBJ)/poly.o
+OBJS = $(OBJ)/main.o $(OBJ)/poly.o $(OBJ)/basis.o
 TARGET = $(BIN)/main
 
 all: $(TARGET)
