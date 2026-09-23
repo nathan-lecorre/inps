@@ -1,4 +1,5 @@
 #include "../headers/basis.h"
+#include <cmath>
 
 arma::vec Basis::rPart(arma::vec &r, int m, int n)
 {
@@ -23,4 +24,30 @@ double Basis::pi()
 arma::vec orthogonal(arma::vec v)
 {
     
+}
+
+Basis::Basis(double br, double bz, int N, double Q){
+    double nu_const = (N+2) * std::pow(Q, 2.0 /3.0) + 0.5;
+    // std::floor est la fonction partie entière (on attend un entier, donc on l'utilise ici)
+    mMax = std::floor((nu_const - 1) / Q); // v(i) >= 1 équivaut à i <= (nu_i -1)/Q
+    nMax.set_size(mMax); // nMax est un vecteur de taille mMax
+    int max_columns = 0;
+
+    // On remplit nMax 
+    for (int i = 0; i < mMax; ++i) {
+        nMax(i) = (mMax - i - 1) / 2 + 1;
+        
+        if (nMax(i) > max_columns) {
+            max_columns = nMax(i);
+        }
+    }
+
+    // On remplit n_zMax
+    n_zMax.zeros(mMax, max_columns);
+    for (int j = 0; j < mMax; ++j) {
+        for (int k = 0; k < nMax(j); ++k) {
+            double nu_val = nu_const - (j + 2 * k + 1) * Q;
+            n_zMax(j, k) = std::floor(nu_val);
+        }
+    }
 }
