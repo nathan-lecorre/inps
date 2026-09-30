@@ -63,6 +63,7 @@ public:
      */
     double rho(int m, int n, int n_z, int mp, int np, int n_zp);
 
+    private:
     int get_indice(int m, int n, int n_z);
 
     // Matrice de densité

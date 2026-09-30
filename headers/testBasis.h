@@ -80,10 +80,7 @@ class testBasis : public CxxTest::TestSuite
     void testRho()
     {
         Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
-        double res, res1, res2;
-        
-        TS_ASSERT_EQUALS(basis.get_indice(1, 3, 5), 116);
-        TS_ASSERT_EQUALS(basis.get_indice(6, 3, 0), 315)
+        double res, res1, res2, res3;
 
         // Test m-diagonale
         res = basis.rho(1, 3, 7, 2, 0, 14);
@@ -96,7 +93,11 @@ class testBasis : public CxxTest::TestSuite
 
         // Test sur deux valeurs aux hasard connues :
         res1 = basis.rho(0, 0, 0, 0, 0, 0);
+        res2 = basis.rho(1, 0, 1, 1, 0, 3);
+        res3 = basis.rho(2, 1, 1, 2, 1, 1);
         TS_ASSERT_DELTA(res1, 3.98817902338093e+00, 1e-15);
+        TS_ASSERT_DELTA(res2, 1.67951036243684e-01, 1e-15);
+        TS_ASSERT_DELTA(res3, 4.26472429600164e+00, 1e-15);
 
     }
 };
