@@ -1,11 +1,20 @@
 #include "../headers/basis.h"
+#include "../headers/poly.h"
+#include <math.h>
 #include <cmath>
 
+double factorielle(int n)
+{
+    double resultat = 1.0;
+    for(int i=1; i<=n; i++)
+    {
+        resultat = resultat * i;
+    }
+    return resultat;
+}
 
-Basis::Basis(double _br, double _bz, int N, double Q) : br(_br), bz(_bz){
-
-    
-
+Basis::Basis(double _br, double _bz, int N, double Q) : br(_br), bz(_bz) 
+{
     double nu_const = (N+2) * std::pow(Q, 2.0 /3.0) + 0.5;
     // std::floor est la fonction partie entière (on attend un entier, donc on l'utilise ici)
     mMax = std::floor((nu_const - 1) / Q); // v(i) >= 1 équivaut à i <= (nu_i -1)/Q
@@ -29,27 +38,31 @@ Basis::Basis(double _br, double _bz, int N, double Q) : br(_br), bz(_bz){
     }
 }
 
-arma::vec Basis::rPart(arma::vec &r, int m, int n)
+arma::vec Basis::rPart(arma::vec r, int m, int n)
 {
 
+    Poly poly;
+    poly.calcLaguerre(m + 1,n + 1, arma::pow(r / br, 2.0));
+
+    double f1 = M_2_SQRTPI / (2 * br);
+    double f2 = std::sqrt(factorielle(n) / factorielle(n + std::abs(m)));
+    arma::vec f3 = arma::exp(- (r % r) / (2 * br * br));
+    arma::vec f4 = arma::pow(r / br, std::abs(m));
+    arma::vec f5 = poly.laguerre(m, n);
+
+    return f1 * f2 * (f3 % f4 % f5);
 }
 
-int Basis::factorielle(int n)
+arma::vec Basis::zPart(arma::vec z, int n_z)
 {
-    int resultat = 1;
-    for(int i=1; i<=n; i++)
-    {
-        resultat = resultat * i;
-    }
-    return resultat;
-}
+    Poly poly;
+    poly.calcHermite(n_z+1, z/bz);
+    const double sqrt_pi = std::sqrt(M_PI);
 
-double Basis::pi()
-{
-    return std::acos(-1.0);
-}
+    double f1 = 1 / std::sqrt(bz);
+    double f2 = 1 / std::sqrt(std::pow(2,n_z) * sqrt_pi * factorielle(n_z));
+    arma::vec f3 = arma::exp(- (z % z) / (2 * bz * bz));
+    arma::vec f4 = poly.hermite(n_z);
 
-arma::vec orthogonal(arma::vec v)
-{
-    
+    return f1 * f2 * (f3 % f4);
 }

@@ -41,7 +41,7 @@ public:
      * @param n Nombre quantique n
      * @return Vecteur contenant R(r(i), m, n) pour chaque point r(i)
      */
-    arma::vec rPart(arma::vec &r, int m, int n);
+    arma::vec rPart(arma::vec r, int m, int n);
 
     /**
      *
@@ -49,20 +49,9 @@ public:
      * @param n_z Nombre quantique n_z
      * @return Vecteur contenant Z(z(i), n_z) pour chaque point z(i)
      */
-    arma::vec zPart(arma::vec &z, int n_z);
+    arma::vec zPart(arma::vec z, int n_z);
 
 private:
-    /**
-     * @brief Attention : factorielle croit très vite donc il nous faut un petit parametre. 
-     * @param n  Entier dont on veut la factorielle
-     * @return Factorielle de n
-     */
-    int factorielle(int n);
-
-    /**
-     * @return pi
-     */
-    double pi();
 
     /**
      * @param v  Vecteur dont on veut l'orthogonal
