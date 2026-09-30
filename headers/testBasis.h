@@ -76,4 +76,27 @@ class testBasis : public CxxTest::TestSuite
                             1.44615166152252e-05};
         TS_ASSERT_DELTA(arma::norm(basis.rPart(r, 8, 2) - res82), 0.0, 1e-15);
     }
+
+    void testRho()
+    {
+        Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
+        double res, res1, res2;
+        
+        TS_ASSERT_EQUALS(basis.get_indice(1, 3, 5), 116);
+        TS_ASSERT_EQUALS(basis.get_indice(6, 3, 0), 315)
+
+        // Test m-diagonale
+        res = basis.rho(1, 3, 7, 2, 0, 14);
+        TS_ASSERT_DELTA(res, 0.0, 1e-15);
+
+        // Test symétrie
+        res1 = basis.rho(1, 3, 7, 1, 0, 14);
+        res2 = basis.rho(1, 0, 14, 1, 3, 7);
+        TS_ASSERT_DELTA(res1 - res2, 0.0, 1e-15);
+
+        // Test sur deux valeurs aux hasard connues :
+        res1 = basis.rho(0, 0, 0, 0, 0, 0);
+        TS_ASSERT_DELTA(res1, 3.98817902338093e+00, 1e-15);
+
+    }
 };

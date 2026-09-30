@@ -51,13 +51,23 @@ public:
      */
     arma::vec zPart(arma::vec z, int n_z);
 
-private:
-
     /**
-     * @param v  Vecteur dont on veut l'orthogonal
-     * @return L'orthogonal à v
+     * @brief Valeur de rho en fonction des nombres quantiques
+     * @param m Nombre quantique principal m
+     * @param n Nombre quantique secondaire n
+     * @param n_z Nombre quantique magnétique n_z
+     * @param mp Nombre quantique principal m de la deuxième particule
+     * @param np Nombre quantique secondaire n de la deuxième particule
+     * @param n_zp Nombre quantique magnétique n_z de la deuxième particule
+     * @return La valeur de rho conrrespondante aux particules.
      */
-    arma::vec orthogonal(arma::vec v);
+    double rho(int m, int n, int n_z, int mp, int np, int n_zp);
+
+    int get_indice(int m, int n, int n_z);
+
+    // Matrice de densité
+    arma::mat rho_mat;
 };
+
 
 #endif 

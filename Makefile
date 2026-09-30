@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -Wall -O3 -std=c++20
+CXXFLAGS = -Wall -Wextra -Werror -O3 -std=c++20
 LIBS = -larmadillo
 
 HEADERS = headers
@@ -27,7 +27,7 @@ tests:
 	$(CXX) $(CXXFLAGS) -c $(TESTS)/testBasis.cpp -o $(OBJ)/testBasis.o 
 	$(CXX) $(OBJ)/testBasis.o $(OBJ)/basis.o $(OBJ)/poly.o -o $(BIN)/testBasis 
 
-.PHONY: clean
+.PHONY: clean tests
 clean:
 	rm -f $(OBJS)
 	rm -f $(TARGET)

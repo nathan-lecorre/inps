@@ -15,6 +15,8 @@ double factorielle(int n)
 
 Basis::Basis(double _br, double _bz, int N, double Q) : br(_br), bz(_bz) 
 {
+    rho_mat.load("rho.arma", arma::arma_ascii);
+
     double nu_const = (N+2) * std::pow(Q, 2.0 /3.0) + 0.5;
     // std::floor est la fonction partie entière (on attend un entier, donc on l'utilise ici)
     mMax = std::floor((nu_const - 1) / Q); // v(i) >= 1 équivaut à i <= (nu_i -1)/Q
@@ -65,4 +67,32 @@ arma::vec Basis::zPart(arma::vec z, int n_z)
     arma::vec f4 = poly.hermite(n_z);
 
     return f1 * f2 * (f3 % f4);
+}
+
+int Basis::get_indice(int m, int n, int n_z)
+{
+    int res = 0;
+    while (m >= 0)
+    {
+        res += n_z;
+        
+        if (n == 0)
+        {
+            m -= 1;
+            n = (m >= 0) ? nMax(m) : 0;
+        }
+
+        n -= 1;
+        n_z = (m >= 0) ? n_zMax(m,n) : 0;
+    }
+
+    return res;
+}
+
+double Basis::rho(int m, int n, int n_z, int mp, int np, int n_zp)
+{
+    int a = get_indice(m, n, n_z);
+    int b = get_indice(mp, np, n_zp);
+
+    return rho_mat(a,b);
 }
