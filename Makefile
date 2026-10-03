@@ -1,34 +1,41 @@
 CXX = g++
 CXXFLAGS = -Wall -Wextra -Werror -O3 -std=c++20
-LIBS = -larmadillo
+LIBS = -lblas
 
 HEADERS = headers
 SRC = src
 OBJ = obj
 BIN = bin
-TESTS = $(SRC)/tests
+TESTS = $(SRC)
 
 OBJS = $(OBJ)/main.o $(OBJ)/poly.o $(OBJ)/basis.o
 TARGET = $(BIN)/main
+TARGET_TEST_POLY = $(BIN)/testPoly
+TARGET_TEST_BASIS = $(BIN)/testBasis
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	$(CXX) $(LDFLAGS) $^ -o $@ $(LIBS)
 
+$(TARGET_TEST_POLY): $(OBJ)/testPoly.o $(OBJ)/poly.o
+	$(CXX) $(LDFLAGS) $^ -o $@ $(LIBS)
+
+$(TARGET_TEST_BASIS): $(OBJ)/testBasis.o $(OBJ)/basis.o $(OBJ)/poly.o
+	$(CXX) $(LDFLAGS) $^ -o $@ $(LIBS)
+
 $(OBJ)/%.o: $(SRC)/%.cpp
-	$(CXX) $(CXXFLAGS) $< -c -o $@
+	$(CXX) $(CXXFLAGS) $< -c -o $@ 
 
-tests: 
-	cxxtestgen --error-printer -o $(TESTS)/testPoly.cpp $(HEADERS)/testPoly.h 
-	$(CXX) $(CXXFLAGS) -c $(TESTS)/testPoly.cpp -o $(OBJ)/testPoly.o 
-	$(CXX) $(OBJ)/testPoly.o $(OBJ)/poly.o -o $(BIN)/testPoly 
-	cxxtestgen --error-printer -o $(TESTS)/testBasis.cpp $(HEADERS)/testBasis.h 
-	$(CXX) $(CXXFLAGS) -c $(TESTS)/testBasis.cpp -o $(OBJ)/testBasis.o 
-	$(CXX) $(OBJ)/testBasis.o $(OBJ)/basis.o $(OBJ)/poly.o -o $(BIN)/testBasis 
+tests: $(TARGET_TEST_POLY) $(TARGET_TEST_BASIS)
 
-.PHONY: clean tests
+$(TESTS)/test%.cpp: $(HEADERS)/test%.h
+	cxxtestgen --error-printer -o $@ $<
+
+.PHONY: all clean tests
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJ)/*
 	rm -f $(TARGET)
-	rm -f $(TESTS)/*.cpp
+	rm -f $(TARGET_TEST_BASIS)
+	rm -f $(TARGET_TEST_POLY)
+	rm -f $(TESTS)/test*.cpp
