@@ -6,36 +6,24 @@ HEADERS = headers
 SRC = src
 OBJ = obj
 BIN = bin
-TESTS = $(SRC)
+TESTS = tests
 
 OBJS = $(OBJ)/main.o $(OBJ)/poly.o $(OBJ)/basis.o
+OBJS_TESTS = $(OBJ)/poly.o $(OBJ)/basis.o
 TARGET = $(BIN)/main
-TARGET_TEST_POLY = $(BIN)/testPoly
-TARGET_TEST_BASIS = $(BIN)/testBasis
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	$(CXX) $(LDFLAGS) $^ -o $@ $(LIBS)
 
-$(TARGET_TEST_POLY): $(OBJ)/testPoly.o $(OBJ)/poly.o
-	$(CXX) $(LDFLAGS) $^ -o $@ $(LIBS)
-
-$(TARGET_TEST_BASIS): $(OBJ)/testBasis.o $(OBJ)/basis.o $(OBJ)/poly.o
-	$(CXX) $(LDFLAGS) $^ -o $@ $(LIBS)
-
 $(OBJ)/%.o: $(SRC)/%.cpp
-	$(CXX) $(CXXFLAGS) $< -c -o $@ 
+	$(CXX) $(CXXFLAGS) $< -c -o $@
 
-tests: $(TARGET_TEST_POLY) $(TARGET_TEST_BASIS)
-
-$(TESTS)/test%.cpp: $(HEADERS)/test%.h
-	cxxtestgen --error-printer -o $@ $<
+tests: $(OBJS_TESTS)
+	make -C $(TESTS)
 
 .PHONY: all clean tests
 clean:
 	rm -f $(OBJ)/*
-	rm -f $(TARGET)
-	rm -f $(TARGET_TEST_BASIS)
-	rm -f $(TARGET_TEST_POLY)
-	rm -f $(TESTS)/test*.cpp
+	rm -f $(BIN)/*

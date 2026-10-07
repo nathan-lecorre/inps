@@ -12,7 +12,7 @@ int main(int,char**)
 
     wclock.tic();
 
-    arma::mat result = basis.psi(zVals, rVals);
+    arma::mat result = basis.density(zVals, rVals);
 
     double length = wclock.toc();
 

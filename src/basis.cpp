@@ -104,7 +104,7 @@ arma::mat Basis::basisFunc(int m, int n, int n_z, arma::vec zVals, arma::vec rVa
     return rRes * zRes.t();
 }
 
-arma::mat Basis::psi(arma::vec zVals, arma::vec rVals)
+arma::mat Basis::density(arma::vec zVals, arma::vec rVals)
 {
     int nbR = rVals.n_elem;
     int nbZ = zVals.n_elem;
