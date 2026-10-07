@@ -127,8 +127,7 @@ arma::mat Basis::density(arma::vec zVals, arma::vec rVals)
         {
             for (int n_z = 0; n_z < n_zMax(m, n); n_z++)
             {
-                arma::mat func = basisFunc(m, n, n_z, zVals, rVals);
-                basisFuncResult.slice(indA) = func;
+                basisFuncResult.slice(indA) = basisFunc(m, n, n_z, zVals, rVals);
                 indA++;
             }
         }
@@ -137,20 +136,25 @@ arma::mat Basis::density(arma::vec zVals, arma::vec rVals)
     indA = 0;
     for (int m = 0; m < mMax; m++)
     {
+        int beginB = initB(m);
+        int endB = beginB + arma::sum(n_zMax.row(m));
+        arma::vec rho_vec(endB - beginB);
+
         for (int n = 0; n < nMax(m); n++)
         {
             for (int n_z = 0; n_z < n_zMax(m, n); n_z++)
             {
-                arma::mat funcA = basisFuncResult.slice(indA);
-                int indB = initB(m);
-                for (int np = 0; np < nMax(m); np++)
+                for (int i = 0 ; i < endB - beginB ; i++)
                 {
-                    for (int n_zp = 0; n_zp < n_zMax(m, np); n_zp++)
-                    {
-                        arma::mat funcB = basisFuncResult.slice(indB);
-                        result += funcA % funcB * rho_mat(indA, indB); // mat += mat % mat * double
-                        indB++;
-                    }
+                    rho_vec(i) = rho_mat(indA, beginB + i);
+                }
+                
+                const arma::mat& funcA = basisFuncResult.slice(indA);
+
+                for (int indB = beginB ; indB < endB ; indB++)
+                {
+                    const arma::mat& funcB = basisFuncResult.slice(indB);
+                    result += funcA % funcB * rho_vec(indB - beginB); // mat += mat % mat * double
                 }
                 indA++;
             }
