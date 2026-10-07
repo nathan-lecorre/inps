@@ -11,7 +11,7 @@ class Basis
 private:
     double br;
     double bz;
-    
+
 public:
 
 
@@ -63,7 +63,11 @@ public:
      */
     double rho(int m, int n, int n_z, int mp, int np, int n_zp);
 
-    private:
+    arma::mat basisFunc(int m, int n, int n_z, arma::vec zVals, arma::vec rVals);
+
+    arma::mat psi(arma::vec zVals, arma::vec rVals);
+
+private:
     int get_indice(int m, int n, int n_z);
 
     // Matrice de densité
@@ -71,4 +75,4 @@ public:
 };
 
 
-#endif 
+#endif

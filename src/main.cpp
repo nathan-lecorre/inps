@@ -1,16 +1,22 @@
 #include "../headers/poly.h"
+#include "../headers/basis.h"
 
 int main(int,char**)
 {
-    
+    Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
 
+    arma::vec zVals = {-10.1, -8.4, -1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
+    arma::vec rVals = {3.1, 2.3, 1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
 
+    arma::wall_clock wclock;
 
-    /* Pour le PLOT : ecrit les valeurs de resultat dans density.csv, r.csv et z.csv puis le script Python plot.py avec Mathplotlib fait le plot */
+    wclock.tic();
 
-    resultat.save("densite.csv", arma::csv_ascii);   // matrice nbR x nbZ
-    rVals.save("r.csv", arma::csv_ascii);          // valeurs de r (r >= 0)
-    zVals.save("z.csv", arma::csv_ascii);          // valeurs de z
+    arma::mat result = basis.psi(zVals, rVals);
 
+    double length = wclock.toc();
 
+    result.print("Result");
+
+    std::cout << "total time (optimized algorithm): " << length << " [s]" << std::endl;
 }

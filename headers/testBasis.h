@@ -11,19 +11,19 @@ class testBasis : public CxxTest::TestSuite
         TS_ASSERT_EQUALS(basis.mMax, 14);
         arma::ivec nMax = {7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1};
         TS_ASSERT((basis.nMax - nMax).is_zero());
-        arma::imat n_zMax = {{18, 15, 13, 10, 7, 5, 2}, 
-                            {16, 14, 11,  9, 6, 3, 1}, 
-                            {15, 13, 10,  7, 5, 2, 0}, 
-                            {14, 11,  9,  6, 3, 1, 0}, 
-                            {13, 10,  7,  5, 2, 0, 0}, 
-                            {11,  9,  6,  3, 1, 0, 0}, 
-                            {10,  7,  5,  2, 0, 0, 0}, 
-                            { 9,  6,  3,  1, 0, 0, 0}, 
-                            { 7,  5,  2,  0, 0, 0, 0}, 
-                            { 6,  3,  1,  0, 0, 0, 0}, 
-                            { 5,  2,  0,  0, 0, 0, 0}, 
-                            { 3,  1,  0,  0, 0, 0, 0}, 
-                            { 2,  0,  0,  0, 0, 0, 0}, 
+        arma::imat n_zMax = {{18, 15, 13, 10, 7, 5, 2},
+                            {16, 14, 11,  9, 6, 3, 1},
+                            {15, 13, 10,  7, 5, 2, 0},
+                            {14, 11,  9,  6, 3, 1, 0},
+                            {13, 10,  7,  5, 2, 0, 0},
+                            {11,  9,  6,  3, 1, 0, 0},
+                            {10,  7,  5,  2, 0, 0, 0},
+                            { 9,  6,  3,  1, 0, 0, 0},
+                            { 7,  5,  2,  0, 0, 0, 0},
+                            { 6,  3,  1,  0, 0, 0, 0},
+                            { 5,  2,  0,  0, 0, 0, 0},
+                            { 3,  1,  0,  0, 0, 0, 0},
+                            { 2,  0,  0,  0, 0, 0, 0},
                             { 1,  0,  0,  0, 0, 0, 0}};
         // check if matrices are equal
         TS_ASSERT((basis.n_zMax - n_zMax).is_zero());
@@ -99,5 +99,49 @@ class testBasis : public CxxTest::TestSuite
         TS_ASSERT_DELTA(res2, 1.67951036243684e-01, 1e-15);
         TS_ASSERT_DELTA(res3, 4.26472429600164e+00, 1e-15);
 
+    }
+
+    void testPsi()
+    {
+        Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
+
+        arma::vec zVals = {-10.1, -8.4, -1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
+        arma::vec rVals = {3.1, 2.3, 1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
+
+        int nbR = rVals.n_elem;
+        int nbZ = zVals.n_elem;
+
+        arma::wall_clock wclock;
+
+        wclock.tic();
+
+        arma::mat result = arma::zeros(nbR, nbZ); // number of points on r- and z- axes
+        for (int m = 0; m < basis.mMax; m++)
+        {
+            for (int n = 0; n < basis.nMax(m); n++)
+            {
+                for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++)
+                {
+                    for (int mp = 0; mp < basis.mMax; mp++)
+                    {
+                        for (int np = 0; np < basis.nMax(mp); np++)
+                        {
+                            for (int n_zp = 0; n_zp < basis.n_zMax(mp, np); n_zp++)
+                            {
+                                arma::mat funcA = basis.basisFunc( m,  n,  n_z, zVals, rVals);
+                                arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
+                                result += funcA % funcB * basis.rho(m, n, n_z, mp, np, n_zp); // mat += mat % mat * double
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        double length = wclock.toc();
+
+        std::cout << "total time (naive algorithm): " << length << " [s]" << std::endl;
+
+        TS_ASSERT_DELTA(arma::norm(basis.psi(zVals, rVals) - result), 0.0, 1e-10);
     }
 };
