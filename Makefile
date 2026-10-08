@@ -1,6 +1,6 @@
 CXX = g++
 CXXFLAGS = -Wall -Wextra -Werror -O3 -std=c++20
-LIBS = -larmadillo -lblas -llapack
+LIBS = -larmadillo
 
 HEADERS = headers
 SRC = src

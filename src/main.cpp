@@ -8,15 +8,7 @@ int main(int,char**)
     arma::vec zVals = {-10.1, -8.4, -1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
     arma::vec rVals = {3.1, 2.3, 1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
 
-    arma::wall_clock wclock;
-
-    wclock.tic();
-
     arma::mat result = basis.density(zVals, rVals);
 
-    double length = wclock.toc();
-
     result.print("Result");
-
-    std::cout << "total time (optimized algorithm): " << length << " [s]" << std::endl;
 }

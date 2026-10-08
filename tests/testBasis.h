@@ -115,7 +115,7 @@ class testBasis : public CxxTest::TestSuite
 
         wclock.tic();
 
-        arma::mat result = arma::zeros(nbR, nbZ); // number of points on r- and z- axes
+        arma::mat expected = arma::zeros(nbR, nbZ); // number of points on r- and z- axes
         for (int m = 0; m < basis.mMax; m++)
         {
             for (int n = 0; n < basis.nMax(m); n++)
@@ -130,7 +130,7 @@ class testBasis : public CxxTest::TestSuite
                             {
                                 arma::mat funcA = basis.basisFunc( m,  n,  n_z, zVals, rVals);
                                 arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
-                                result += funcA % funcB * basis.rho(m, n, n_z, mp, np, n_zp); // mat += mat % mat * double
+                                expected += funcA % funcB * basis.rho(m, n, n_z, mp, np, n_zp); // mat += mat % mat * double
                             }
                         }
                     }
@@ -138,10 +138,20 @@ class testBasis : public CxxTest::TestSuite
             }
         }
 
-        double length = wclock.toc();
+        double length_naive = wclock.toc();
 
-        std::cout << "total time (naive algorithm): " << length << " [s]" << std::endl;
+        std::cout << "total time (naive algorithm): " << length_naive << " [s]" << std::endl;
 
-        TS_ASSERT_DELTA(arma::norm(basis.density(zVals, rVals) - result), 0.0, 1e-10);
+        wclock.tic();
+
+        arma::mat result = basis.density(zVals, rVals);
+
+        double length_optimised = wclock.toc();
+
+        std::cout << "total time (optimised algorithm): " << length_optimised << " [s]" << std::endl;
+
+        std::cout << "speed-up: " << length_naive / length_optimised << std::endl;
+
+        TS_ASSERT_DELTA(arma::norm(expected - result), 0.0, 1e-10);
     }
 };

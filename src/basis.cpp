@@ -113,10 +113,14 @@ arma::mat Basis::density(arma::vec zVals, arma::vec rVals)
     arma::mat result = arma::zeros(nbR, nbZ); // number of points on r- and z- axes
 
     arma::ivec initB(mMax);
+    arma::ivec initBend(mMax);
     for (int m = 0 ; m < mMax ; m++)
     {
         initB(m) = get_indice(m, 0, 0);
+        initBend(m) = arma::sum(n_zMax.row(m));
     }
+
+    initBend += initB;
 
     arma::cube basisFuncResult(nbR, nbZ, indMax);
 
@@ -137,7 +141,7 @@ arma::mat Basis::density(arma::vec zVals, arma::vec rVals)
     for (int m = 0; m < mMax; m++)
     {
         int beginB = initB(m);
-        int endB = beginB + arma::sum(n_zMax.row(m));
+        int endB = initBend(m);
         arma::vec rho_vec(endB - beginB);
 
         for (int n = 0; n < nMax(m); n++)
