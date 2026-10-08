@@ -1,6 +1,6 @@
 CXX = g++
 CXXFLAGS = -Wall -Wextra -Werror -O3 -std=c++20
-LIBS = -larmadillo -lblas
+LIBS = -larmadillo -lblas -llapack
 
 OBJS = $(OBJ)/poly.o $(OBJ)/basis.o
 TARGET_TEST_POLY = $(BIN)/testPoly
