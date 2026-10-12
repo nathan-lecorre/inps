@@ -3,14 +3,14 @@
   <head>
     <title>Projet d'Introduction à la Programmation Scientifique</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" type="text/css" href="core/fonts/mono.css"> 
-    <link rel="stylesheet" type="text/css" href="core/css/animate.css"> 
-    <link rel="stylesheet" type="text/css" href="core/css/style_core.css"> 
-    <link rel="stylesheet" type="text/css" href="core/css/mermaid.css"> 
-    <link rel="stylesheet" type="text/css" href="core/css/gitgraph.css"> 
-    <link rel="stylesheet" type="text/css" href="core/css/style_ensiie.css"> 
-    <link rel="stylesheet" type="text/css" href="core/css/katex.css"> 
-    <link rel="stylesheet" type="text/css" href="core/css/asciinema-player.css"> 
+    <link rel="stylesheet" type="text/css" href="core/fonts/mono.css">
+    <link rel="stylesheet" type="text/css" href="core/css/animate.css">
+    <link rel="stylesheet" type="text/css" href="core/css/style_core.css">
+    <link rel="stylesheet" type="text/css" href="core/css/mermaid.css">
+    <link rel="stylesheet" type="text/css" href="core/css/gitgraph.css">
+    <link rel="stylesheet" type="text/css" href="core/css/style_ensiie.css">
+    <link rel="stylesheet" type="text/css" href="core/css/katex.css">
+    <link rel="stylesheet" type="text/css" href="core/css/asciinema-player.css">
 
 
 
@@ -81,7 +81,7 @@ En coordonnées cylindriques :
          e^{im\theta}
 $$`
 
-avec 
+avec
 
 `$$
 Z(z, n_z)
@@ -113,13 +113,14 @@ $$`
 
 # Algo optimisé (à utiliser pour plus tard).
 
-<pre><font color="#26A269"><b>ercanaman@LAPTOP-6QVITT44</b></font>:<font color="#12488B"><b>~/code/C++/inps-2026-2027</b></font>$ ./bin/testBasis
+<pre><code><font color="#26A269"><b>ercanaman@LAPTOP-6QVITT44</b></font>:<font color="#12488B"><b>~/code/C++/inps-2026-2027</b></font>$ ./bin/testBasis -v
 Running cxxtest tests (5 tests)....
-total time (naive algorithm): 0.209544 [s]
-total time (optimised algorithm): 0.000632395 [s]
-speed-up: 331.35
+In testBasis::testDensity:
+testBasis.h:143: Trace: "total time (naive algorithm): 0.284256316 [s]"
+testBasis.h:151: Trace: "total time (optimised algorithm): 0.000893161 [s]"
+testBasis.h:153: Trace: "speed-up: 318.2587640974024"
 .OK!
-</pre>
+</code></pre>
 
 </textarea>
 
@@ -174,7 +175,7 @@ speed-up: 331.35
     slideshow.on('afterShowSlide', initMermaid);
     initMermaid(slideshow.getSlides()[slideshow.getCurrentSlideIndex()]);
 
-    
+
     // === Emojify.js initialization ===
     emojify.run();
 

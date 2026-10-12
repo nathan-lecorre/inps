@@ -101,15 +101,39 @@ class testBasis : public CxxTest::TestSuite
 
     }
 
+    void testBasisFunc()
+    {
+        Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
+
+        arma::vec r = {3.1, 2.3, 1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
+        arma::vec z = {-10.1, -8.4, -1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
+
+        arma::vec rRes = basis.rPart(r, 8, 2);
+        arma::vec zRes = basis.zPart(z, 15);
+
+        arma::mat basisFuncRes = basis.basisFunc(8, 2, 15, z, r);
+
+        TS_ASSERT_DELTA(basisFuncRes(0,0), rRes(0)*zRes(0), 1e-15);
+        TS_ASSERT_DELTA(basisFuncRes(7,7), rRes(7)*zRes(7), 1e-15);
+        TS_ASSERT_DELTA(basisFuncRes(4,6), rRes(4)*zRes(6), 1e-15);
+        TS_ASSERT_DELTA(basisFuncRes(3,0), rRes(3)*zRes(0), 1e-15);
+    }
+
     void testDensity()
     {
         Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
 
-        arma::vec zVals = {-10.1, -8.4, -1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
-        arma::vec rVals = {3.1, 2.3, 1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
+        int nbR = 21;
+        int nbZ = nbR;
 
-        int nbR = rVals.n_elem;
-        int nbZ = zVals.n_elem;
+        arma::vec zVals(nbZ);
+        arma::vec rVals(nbR);
+
+        for (int i = 0 ; i < nbR ; i++)
+        {
+            zVals(i) = i - nbZ / 2;
+            rVals(i) = i - nbR / 2;
+        }
 
         arma::wall_clock wclock;
 
@@ -140,7 +164,7 @@ class testBasis : public CxxTest::TestSuite
 
         double length_naive = wclock.toc();
 
-        std::cout << "total time (naive algorithm): " << length_naive << " [s]" << std::endl;
+        TS_TRACE(std::format("total time (naive algorithm): {} [s]", length_naive));
 
         wclock.tic();
 
@@ -148,9 +172,9 @@ class testBasis : public CxxTest::TestSuite
 
         double length_optimised = wclock.toc();
 
-        std::cout << "total time (optimised algorithm): " << length_optimised << " [s]" << std::endl;
+        TS_TRACE(std::format("total time (optimised algorithm): {} [s]", length_optimised));
 
-        std::cout << "speed-up: " << length_naive / length_optimised << std::endl;
+        TS_TRACE(std::format("speed-up: {}", length_naive / length_optimised));
 
         TS_ASSERT_DELTA(arma::norm(expected - result), 0.0, 1e-10);
     }
