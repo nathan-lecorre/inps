@@ -94,6 +94,15 @@ public:
      */
     arma::mat density(arma::vec zVals, arma::vec rVals);
 
+    /**
+     * @brief Valeur de la densité calculée avec l'algorithme naïf du sujet (6 boucles imbriquées)
+     * @details Lent : sert uniquement de référence pour vérifier et chronométrer density.
+     * @param zVals Vecteur des points z
+     * @param rVals Vecteur des points r
+     * @return Matrice contenant les valeurs de la densité (les lignes correspondent à r et les colonnes à z)
+     */
+    arma::mat densityNaive(arma::vec zVals, arma::vec rVals);
+
 private:
     int get_indice(int m, int n, int n_z);
 

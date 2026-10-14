@@ -167,3 +167,34 @@ arma::mat Basis::density(arma::vec zVals, arma::vec rVals)
 
     return result;
 }
+
+
+
+arma::mat Basis::densityNaive(arma::vec zVals, arma::vec rVals)
+{
+    arma::mat result = arma::zeros(rVals.n_elem, zVals.n_elem);
+
+    for (int m = 0; m < mMax; m++)
+    {
+        for (int n = 0; n < nMax(m); n++)
+        {
+            for (int n_z = 0; n_z < n_zMax(m, n); n_z++)
+            {
+                for (int mp = 0; mp < mMax; mp++)
+                {
+                    for (int np = 0; np < nMax(mp); np++)
+                    {
+                        for (int n_zp = 0; n_zp < n_zMax(mp, np); n_zp++)
+                        {
+                            arma::mat funcA = basisFunc( m,  n,  n_z, zVals, rVals);
+                            arma::mat funcB = basisFunc(mp, np, n_zp, zVals, rVals);
+                            result += funcA % funcB * rho(m, n, n_z, mp, np, n_zp);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return result;
+}
