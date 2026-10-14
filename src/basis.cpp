@@ -142,23 +142,17 @@ arma::mat Basis::density(arma::vec zVals, arma::vec rVals)
     {
         int beginB = initB(m);
         int endB = initBend(m);
-        arma::vec rho_vec(endB - beginB);
 
         for (int n = 0; n < nMax(m); n++)
         {
             for (int n_z = 0; n_z < n_zMax(m, n); n_z++)
-            {
-                for (int i = 0 ; i < endB - beginB ; i++)
-                {
-                    rho_vec(i) = rho_mat(indA, beginB + i);
-                }
-                
+            {       
                 const arma::mat& funcA = basisFuncResult.slice(indA);
 
                 for (int indB = beginB ; indB < endB ; indB++)
                 {
                     const arma::mat& funcB = basisFuncResult.slice(indB);
-                    result += funcA % funcB * rho_vec(indB - beginB); // mat += mat % mat * double
+                    result += funcA % funcB * rho_mat(indA, indB); // mat += mat % mat * double
                 }
                 indA++;
             }
