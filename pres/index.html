@@ -342,6 +342,45 @@ for (int m = 0; m < basis.mMax; m++)
 # Le cœur de `Basis::density`
 
 ```cpp
+int nbR = rVals.n_elem;
+int nbZ = zVals.n_elem;
+int indMax = get_indice(mMax - 1, nMax(0) - 1, n_zMax(0,0) - 1) + 1;
+
+arma::mat result = arma::zeros(nbR, nbZ); // number of points on r- and z- axes
+
+arma::ivec initB(mMax);
+arma::ivec initBend(mMax);
+for (int m = 0 ; m < mMax ; m++)
+{
+    initB(m) = get_indice(m, 0, 0);
+    initBend(m) = arma::sum(n_zMax.row(m));
+}
+
+initBend += initB;
+
+arma::cube basisFuncResult(nbR, nbZ, indMax);
+
+int indA = 0;
+for (int m = 0; m < mMax; m++)
+{
+    for (int n = 0; n < nMax(m); n++)
+    {
+        for (int n_z = 0; n_z < n_zMax(m, n); n_z++)
+        {
+            basisFuncResult.slice(indA) = basisFunc(m, n, n_z, zVals, rVals);
+            indA++;
+        }
+    }
+}
+```
+
+.hcenter[`src/basis.cpp` : pré-calculation des `$\psi$` dans le cube `basisFuncResult`.]
+
+---
+
+# Le cœur de `Basis::density`
+
+```cpp
 indA = 0;                                   // numéro de l'état a
 for (int m = 0; m < mMax; m++)              // un bloc par valeur de m
 {
@@ -363,7 +402,7 @@ for (int m = 0; m < mMax; m++)              // un bloc par valeur de m
 }
 ```
 
-.hcenter[Extrait simplifié de `src/basis.cpp` : les `$\psi$` ont été pré-calculées dans le cube `basisFuncResult`.]
+.hcenter[`src/basis.cpp` : Calcul de la somme.]
 
 ---
 
