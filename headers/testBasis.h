@@ -1,6 +1,9 @@
 #include <cxxtest/TestSuite.h>
 #include "./basis.h"
 
+/**
+  * @brief Test unitaire pour la classe Basis
+*/
 class testBasis : public CxxTest::TestSuite
 {
     public:
