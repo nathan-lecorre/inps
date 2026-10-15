@@ -113,26 +113,28 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classBasis.html#ac8480d122bf887c0f74bc89a9ae649d3">   95</a></span>    arma::mat <a class="code hl_function" href="classBasis.html#ac8480d122bf887c0f74bc89a9ae649d3">density</a>(arma::vec zVals, arma::vec rVals);</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordtype">int</span> get_indice(<span class="keywordtype">int</span> m, <span class="keywordtype">int</span> n, <span class="keywordtype">int</span> n_z);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="comment">// Matrice de densité</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    arma::mat rho_mat;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>};</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classBasis.html#ae57dfd25ae13906e2d0046b41dcde13d">  104</a></span>    arma::mat <a class="code hl_function" href="classBasis.html#ae57dfd25ae13906e2d0046b41dcde13d">densityNaive</a>(arma::vec zVals, arma::vec rVals);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordtype">int</span> get_indice(<span class="keywordtype">int</span> m, <span class="keywordtype">int</span> n, <span class="keywordtype">int</span> n_z);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    arma::mat rho_mat;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>};</div>
 </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassBasis_html"><div class="ttname"><a href="classBasis.html">Basis</a></div><div class="ttdoc">Une classe pour implémenter la troncation de la base et les calculs associés à la densité.</div><div class="ttdef"><b>Definition</b> basis.h:13</div></div>
 <div class="ttc" id="aclassBasis_html_a037e35330d867001b59ae2bf88c21ce4"><div class="ttname"><a href="classBasis.html#a037e35330d867001b59ae2bf88c21ce4">Basis::rho</a></div><div class="ttdeci">double rho(int m, int n, int n_z, int mp, int np, int n_zp)</div><div class="ttdoc">Valeur de rho en fonction des nombres quantiques.</div></div>
 <div class="ttc" id="aclassBasis_html_a23b2080d0779d3b76279d9cae8ae25d9"><div class="ttname"><a href="classBasis.html#a23b2080d0779d3b76279d9cae8ae25d9">Basis::basisFunc</a></div><div class="ttdeci">arma::mat basisFunc(int m, int n, int n_z, arma::vec zVals, arma::vec rVals)</div><div class="ttdoc">Valeur de psi en fonction des coordonnées et des nombres quantiques.</div></div>
 <div class="ttc" id="aclassBasis_html_a42127459d60e31ac04fcd5e334e669c8"><div class="ttname"><a href="classBasis.html#a42127459d60e31ac04fcd5e334e669c8">Basis::Basis</a></div><div class="ttdeci">Basis(double _br, double _bz, int N, double Q)</div><div class="ttdoc">Constructeur de la classe Basis.</div></div>
-<div class="ttc" id="aclassBasis_html_a457e804b99cbfb30f81bf2bb6d3f794e"><div class="ttname"><a href="classBasis.html#a457e804b99cbfb30f81bf2bb6d3f794e">Basis::n_zMax</a></div><div class="ttdeci">arma::imat n_zMax</div><div class="ttdef"><b>Definition</b> basis.h:44</div></div>
-<div class="ttc" id="aclassBasis_html_a611451ea36afb2b83e64e6f12cc8f4f7"><div class="ttname"><a href="classBasis.html#a611451ea36afb2b83e64e6f12cc8f4f7">Basis::nMax</a></div><div class="ttdeci">arma::ivec nMax</div><div class="ttdef"><b>Definition</b> basis.h:39</div></div>
+<div class="ttc" id="aclassBasis_html_a457e804b99cbfb30f81bf2bb6d3f794e"><div class="ttname"><a href="classBasis.html#a457e804b99cbfb30f81bf2bb6d3f794e">Basis::n_zMax</a></div><div class="ttdeci">arma::imat n_zMax</div><div class="ttdoc">Matrice qui contient la valeur max de n_z pour (n,m) fixé</div><div class="ttdef"><b>Definition</b> basis.h:44</div></div>
+<div class="ttc" id="aclassBasis_html_a611451ea36afb2b83e64e6f12cc8f4f7"><div class="ttname"><a href="classBasis.html#a611451ea36afb2b83e64e6f12cc8f4f7">Basis::nMax</a></div><div class="ttdeci">arma::ivec nMax</div><div class="ttdoc">Vecteur qui contient la valeur max de n pour un m fixé</div><div class="ttdef"><b>Definition</b> basis.h:39</div></div>
 <div class="ttc" id="aclassBasis_html_a9077f651a87a1dde45e677ae53e0ed0e"><div class="ttname"><a href="classBasis.html#a9077f651a87a1dde45e677ae53e0ed0e">Basis::zPart</a></div><div class="ttdeci">arma::vec zPart(arma::vec z, int n_z)</div><div class="ttdoc">Valeurs de Z en des valeurs de z données.</div></div>
-<div class="ttc" id="aclassBasis_html_ab6095856207deef6f202fdc127d7c076"><div class="ttname"><a href="classBasis.html#ab6095856207deef6f202fdc127d7c076">Basis::mMax</a></div><div class="ttdeci">int mMax</div><div class="ttdef"><b>Definition</b> basis.h:34</div></div>
+<div class="ttc" id="aclassBasis_html_ab6095856207deef6f202fdc127d7c076"><div class="ttname"><a href="classBasis.html#ab6095856207deef6f202fdc127d7c076">Basis::mMax</a></div><div class="ttdeci">int mMax</div><div class="ttdoc">Valeur max pour le nombre quantique m.</div><div class="ttdef"><b>Definition</b> basis.h:34</div></div>
 <div class="ttc" id="aclassBasis_html_ac8480d122bf887c0f74bc89a9ae649d3"><div class="ttname"><a href="classBasis.html#ac8480d122bf887c0f74bc89a9ae649d3">Basis::density</a></div><div class="ttdeci">arma::mat density(arma::vec zVals, arma::vec rVals)</div><div class="ttdoc">Valeur de la densité en fonction des coordonnées.</div></div>
 <div class="ttc" id="aclassBasis_html_ae5645b0cbf32ffa6164c7b4262b96904"><div class="ttname"><a href="classBasis.html#ae5645b0cbf32ffa6164c7b4262b96904">Basis::rPart</a></div><div class="ttdeci">arma::vec rPart(arma::vec r, int m, int n)</div><div class="ttdoc">Valeurs de R en des valeurs de R données.</div></div>
+<div class="ttc" id="aclassBasis_html_ae57dfd25ae13906e2d0046b41dcde13d"><div class="ttname"><a href="classBasis.html#ae57dfd25ae13906e2d0046b41dcde13d">Basis::densityNaive</a></div><div class="ttdeci">arma::mat densityNaive(arma::vec zVals, arma::vec rVals)</div><div class="ttdoc">Valeur de la densité calculée avec l'algorithme naïf du sujet (6 boucles imbriquées)</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

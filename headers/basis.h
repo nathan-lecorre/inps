@@ -29,17 +29,17 @@ public:
     Basis(double _br, double _bz, int N, double Q);
 
     /**
-        Valeur max pour le nombre quantique m
+     * @brief Valeur max pour le nombre quantique m
     */
     int mMax;
 
     /**
-        Vecteur qui contient la valeur max de n pour un m fixé
+     * @brief Vecteur qui contient la valeur max de n pour un m fixé
     */
     arma::ivec nMax;
 
     /**
-        Matrice qui contient la valeur max de n_z pour (n,m) fixé
+     * @brief Matrice qui contient la valeur max de n_z pour (n,m) fixé
     */
     arma::imat n_zMax;
 
@@ -106,7 +106,6 @@ public:
 private:
     int get_indice(int m, int n, int n_z);
 
-    // Matrice de densité
     arma::mat rho_mat;
 };
 
